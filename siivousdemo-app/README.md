@@ -1,78 +1,84 @@
-# React + TypeScript + Vite
+# Siivousvuorojen toiminnanohjaus – minidemo
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Selaimessa toimiva demo, joka auttaa työnjohtajaa hoitamaan päivän siivousvuorot
+ja korvaamaan sairastuneen siivoojan vuorot nopeasti.
 
-Currently, two official plugins are available:
+**Demo:** PASTE-VERCEL-LINK-HERE
+**Käyttäjätunnus/salasana:** ei tarvita, demo ei vaadi kirjautumista.
+**Lähdekoodi:** https://github.com/FatlumGerguri/siivousdemo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+> Demo käyttää vain keksittyä esimerkkidataa. Siinä ei ole oikeita henkilötietoja
+> eikä yhteyksiä yritysjärjestelmiin.
 
-## React Compiler
+## Ratkaistava ongelma
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+Kun siivooja sairastuu aamulla, työnjohtaja joutuu käsin selvittämään, mitkä vuorot
+jäävät tyhjiksi ja kuka voisi hoitaa ne ilman päällekkäisiä vuoroja. Se on hidasta
+ja virhealtista. Demo tekee tarkistuksen automaattisesti.
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+## Mitä demossa voi kokeilla
 
-## Expanding the ESLint configuration
+1. **Perustyönkulku:** vuoro etenee tilasta *Suunniteltu* → *Käynnissä* → *Valmis*.
+2. **Poikkeustilanne:** paina siivoojan kohdalla *Ilmoita sairaaksi*.
+   - Hänen keskeneräiset vuoronsa muuttuvat tilaan *Ilman tekijää* ja näkyvät punaisella.
+   - Valmiit vuorot säilyvät ennallaan.
+   - Näkyviin tulee ilmoitus, montako vuoroa jäi ilman tekijää.
+3. **Korvaajan haku:** paina *Etsi korvaaja*. Jokaisesta siivoojasta näkyy, kelpaako hän
+   ja jos ei, miksi (sairaana tai päällekkäinen vuoro). Valitse sopiva, jolloin vuoro
+   palaa tilaan *Suunniteltu*.
+4. **Ei vapaita korvaajia:** jos kukaan ei kelpaa, sovellus kehottaa ottamaan yhteyttä asiakkaaseen.
+5. **Palauta töihin** poistaa sairaustilan. **Palauta demodata** palauttaa alkutilanteen.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+**Esimerkki:** sairastuta *Teemu K.* Hänen kaksi keskeneräistä vuoroaan jäävät ilman tekijää.
+Kun avaat korvaajahaun vuorolle *Päiväkoti Aurinko 09:00–12:00*:
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- Sara S. ja Jari H. ovat vapaita.
+- Mikko L. ja Leena M. eivät kelpaa, koska heillä on päällekkäinen vuoro.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Kokeile myös sairastuttaa useampi siivooja, jolloin vapaita korvaajia ei välttämättä ole.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Käynnistysohje
 
+Vaatimukset: Node.js 20 tai uudempi (tarkista `node -v`)
+
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Avaa selaimessa osoite, jonka terminaali näyttää (yleensä http://localhost:5173).
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- Testit: `npm test`
+- Tuotantoversio: `npm run build`
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Tekniset valinnat
 
-```
+- **React + TypeScript (Vite):** nopea kehitysympäristö, ja tyypit estävät virheitä
+  (esim. vuoron tilat ovat tyyppi, eivät vapaata tekstiä).
+- **Logiikka erillään käyttöliittymästä** (`src/logic.ts`): puhtaat funktiot, joita
+  on helppo testata.
+- **Ei palvelinta eikä tietokantaa:** demo on staattinen ja turvallinen julkaista.
+- **Päällekkäisyyssääntö:** vuorot 8–10 ja 10–12 eivät mene päällekkäin.
+- **Palaava siivooja ei saa vuoroja automaattisesti takaisin:** työnjohtaja on voinut jo
+  antaa vuorot toiselle, joten uudelleenjako tehdään tarkoituksella käsin.
+
+## Testaus
+
+- Yksikkötestit (Vitest): `overlaps`, `markSick`, `checkReplacement`, `assign`, `markHealthy`.
+- Käsin testattu: sairastuminen, korvaajan valinta, tilanne ilman vapaita korvaajia,
+  usean siivoojan sairastuminen, palauta töihin, palauta demodata, ilmoituksen automaattinen katoaminen.
+
+## Rajaukset ja keskeneräiset asiat
+
+- Tiedot eivät säily sivun päivityksessä (ei tietokantaa).
+- Vain yksi päivä, ei kalenterinäkymää.
+- Ei käyttäjähallintaa eikä oikeuksia.
+- Korvaajaehdokkaita ei järjestetä (esim. matka-aika tai työtunnit huomioiden).
+- Ilmoituksia siivoojille ei lähetetä.
+
+## Jatkokehitysideat
+
+- Tietojen tallennus (tietokanta tai localStorage)
+- Korvaajien automaattinen suositusjärjestys
+- Viikkonäkymä ja useampi päivä
+- SMS- tai sähköposti-ilmoitus valitulle korvaajalle
