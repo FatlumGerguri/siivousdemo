@@ -3,7 +3,7 @@
 Selaimessa toimiva demo, joka auttaa työnjohtajaa hoitamaan päivän siivousvuorot
 ja korvaamaan sairastuneen siivoojan vuorot nopeasti.
 
-**Demo:** PASTE-VERCEL-LINK-HERE
+**Demo:** [PASTE-VERCEL-LINK-HERE](https://siivousdemo-delta.vercel.app/)
 **Käyttäjätunnus/salasana:** ei tarvita, demo ei vaadi kirjautumista.
 **Lähdekoodi:** https://github.com/FatlumGerguri/siivousdemo
 
